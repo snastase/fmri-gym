@@ -18,8 +18,10 @@ import sys
 import time
 from dataclasses import dataclass
 from importlib import metadata
+from pathlib import Path
 
 from ..inputs import controls_of_input_devices
+from ..save.provenance import DISTRIBUTION_NAME
 from .curriculum import Curriculum
 from .phases import GamePhase, HintSettings, MenuSettings, Message, Phase, Survey
 from .rig import RigConfig
@@ -53,7 +55,9 @@ class RunConfig:
     dummy_trigger: bool
     #: do not build, reset and close each game once before the window.
     skip_load_games: bool
-
+    #: a calibration file per controller to read it through; a controller with none is read
+    #: through its newest.
+    calibration_files: tuple[Path, ...]
     #: explicitly start new episodes in campaign-enabled phases.
     new_campaign: bool = False
 
@@ -68,8 +72,8 @@ class RunConfig:
         """
         return cls(curriculum=curriculum, rig=rig, subject=args.subject, ses=args.ses,
                    run=args.run, duration=args.duration, resume=args.resume, loop=args.loop,
-                   dummy_trigger=args.dummy_trigger,
-                   skip_load_games=args.skip_load_games, new_campaign=args.new_campaign)
+                   dummy_trigger=args.dummy_trigger, skip_load_games=args.skip_load_games,
+                   calibration_files=tuple(args.calibration), new_campaign=args.new_campaign)
 
     def problems(self, *, load_games: bool = False) -> list[str]:
         """What keeps this curriculum from being played on this rig, which neither shows alone.
@@ -171,7 +175,7 @@ def _install_hint(error: Exception, backend: str) -> str:
     """How to install what ``error`` found missing: an extra, by name when ``backend`` is one."""
     if not isinstance(error, ModuleNotFoundError):
         return ""
-    extras = metadata.metadata("fmri-gym").get_all("Provides-Extra")
+    extras = metadata.metadata(DISTRIBUTION_NAME).get_all("Provides-Extra")
     extra = backend if backend in extras else f"<one of: {', '.join(extras)}>"
     return (f". Sync its extra together with every other game's, since a sync uninstalls the "
             f"extras it does not name: uv sync --extra {extra} --extra ...")
