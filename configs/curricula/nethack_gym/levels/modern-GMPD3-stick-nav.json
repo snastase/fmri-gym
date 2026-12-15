@@ -43,7 +43,7 @@
       "instructions": {
         "title": "NetHack: Modern-style revival",
         "controls_to_dismiss": [
-          "Z"
+          "CONTROLLER_BUTTON_A"
         ],
         "text": [
           "Stick: move / select",
@@ -52,11 +52,12 @@
           "X: commands; press again for keyboard",
           "Y: inventory",
           "",
+          "![controls](images/controls/nethack_gym/nethack-GMPD3-stick-nav.png)",
+          "",
+          "Choose your character and explore a dungeon filled with monsters, treasure, and challenges.",
           "Enter your name using the on-screen keyboard.",
-          "NetHack provides character selection and the full adventure.",
           "Menus pause the dungeon; arrows scroll long documents.",
-          "Deaths return you near the entrance to this floor; your character and inventory continue.",
-          "Use --resume to continue an unfinished block in your next run."
+          "Deaths return you near the entrance to this floor; your character and inventory continue."
         ]
       }
     }
